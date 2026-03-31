@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CreditCard, Plus, Trash2, Pencil, Check, X, TrendingDown, DollarSign, Calendar, AlertTriangle, ChevronDown, ChevronUp, Ban } from 'lucide-react';
 import { useFinancial } from '../../context/FinancialContext';
 import { Button, IconButton } from '../shared/Button';
-import { Label } from '../shared/Input';
+import { Label, inputCls } from '../shared/Input';
 import { NumberInput } from '../shared/NumberInput';
 import { DatePicker } from '../shared/DatePicker';
 import { Modal } from '../shared/Modal';
@@ -26,8 +26,6 @@ const estimatedTotalInterest = (balance, monthlyRate, payment) => {
   if (!isFinite(months) || months <= 0) return null;
   return Math.max(0, payment * months - balance);
 };
-
-const inputCls = 'w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2.5 text-sm bg-white dark:bg-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/60 focus:border-emerald-400 transition-all';
 
 // ─── Formulário de dívida ────────────────────────────────────────────────────
 function DebtForm({ initial = {}, onSave, onCancel }) {
@@ -61,8 +59,8 @@ function DebtForm({ initial = {}, onSave, onCancel }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700/60">
-      <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-100 uppercase tracking-wide mb-5">
+    <div className="glass card-shimmer rounded-2xl p-6 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5 animate-scale-in">
+      <h3 className="text-sm font-bold text-slate-700 dark:text-white/80 uppercase tracking-wider mb-5">
         {initial.id ? 'Editar Dívida' : 'Nova Dívida'}
       </h3>
 
@@ -209,7 +207,7 @@ function DebtCard({ debt, onEdit, onDelete, onPayment }) {
     : `${months} mes${months !== 1 ? 'es' : ''} restante${months !== 1 ? 's' : ''}`;
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-slate-700/60">
+    <div className="glass card-shimmer rounded-2xl p-5 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5 animate-fade-up">
       {/* Header */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
@@ -257,9 +255,13 @@ function DebtCard({ debt, onEdit, onDelete, onPayment }) {
             ? <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Quitada!</span>
             : <span className="text-slate-500 dark:text-slate-400">{fmt(debt.remainingBalance)} restante</span>}
         </div>
-        <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
-          <div className="h-full rounded-full transition-all duration-700"
-            style={{ width: `${paidPct}%`, backgroundColor: done ? '#10b981' : debt.color }} />
+        <div className="w-full bg-slate-100 dark:bg-white/5 rounded-full h-2 overflow-hidden">
+          <div className="h-full rounded-full animate-bar-fill"
+            style={{
+              width: `${paidPct}%`,
+              backgroundColor: done ? '#00dc82' : debt.color,
+              boxShadow: `0 0 8px ${done ? '#00dc82' : debt.color}80`,
+            }} />
         </div>
       </div>
 
@@ -352,7 +354,7 @@ export const Debts = () => {
   }, 0);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 max-w-7xl mx-auto">
       {/* Cards de resumo */}
       {debts.length > 0 && (
         <div className="grid grid-cols-3 gap-4">

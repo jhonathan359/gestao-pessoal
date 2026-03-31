@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "cd server && go run .",
+    "server:build": "cd server && go build -o gestao-server.exe ."
   },
   "dependencies": {
     "date-fns": "^4.1.0",

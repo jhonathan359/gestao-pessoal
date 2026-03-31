@@ -1,8 +1,76 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap');
 
 @variant dark (&:where(.dark, .dark *));
 
+/* ─── Design tokens ─────────────────────────────────────────── */
+:root {
+  --neon-green:  #00dc82;
+  --neon-cyan:   #00bffd;
+  --neon-purple: #9b71fb;
+  --neon-red:    #ff4466;
+  --neon-amber:  #ffb000;
+  --bg-deep:     #030b14;
+  --bg-card:     rgba(8, 14, 28, 0.82);
+  --border-dim:  rgba(255, 255, 255, 0.055);
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────── */
+@keyframes aurora-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30%  { transform: translate(80px, -60px) scale(1.15); }
+  65%  { transform: translate(-40px, 45px) scale(0.9); }
+}
+@keyframes aurora-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%  { transform: translate(-90px, 55px) scale(1.2); }
+  70%  { transform: translate(55px, -30px) scale(0.85); }
+}
+@keyframes aurora-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(35px, 65px) scale(1.1); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%  { transform: translateY(-9px); }
+}
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+}
+@keyframes glow-breathe {
+  0%, 100% { opacity: 0.45; }
+  50%  { opacity: 1; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-150%) skewX(-12deg); }
+  100% { transform: translateX(260%)  skewX(-12deg); }
+}
+@keyframes bar-fill {
+  from { width: 0%; }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(1.6); opacity: 0;   }
+  100% { transform: scale(1.6); opacity: 0;   }
+}
+@keyframes count-blur-in {
+  from { opacity: 0; filter: blur(10px); }
+  to   { opacity: 1; filter: blur(0);    }
+}
+
+/* ─── Base ──────────────────────────────────────────────────── */
 @layer base {
   * { box-sizing: border-box; }
 
@@ -10,20 +78,239 @@
     margin: 0;
     padding: 0;
     font-family: 'Inter', system-ui, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Dark mode base */
+  body:where(.dark, .dark *),
+  .dark body {
+    background: var(--bg-deep);
+    color: #e2e8f0;
   }
 
   #root { min-height: 100vh; }
+
+  /* Scrollbar light */
+  ::-webkit-scrollbar              { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track        { background: transparent; }
+  ::-webkit-scrollbar-thumb        { background: #cbd5e1; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover  { background: #94a3b8; }
+
+  /* Scrollbar dark */
+  .dark ::-webkit-scrollbar-thumb        { background: rgba(255,255,255,0.08); }
+  .dark ::-webkit-scrollbar-thumb:hover  { background: rgba(255,255,255,0.18); }
 }
 
+/* ─── Utilities ─────────────────────────────────────────────── */
 @layer utilities {
+
+  /* ── Glass ── */
+  /* Light mode: apenas backdrop-filter, o bg vem da classe bg-white do componente */
+  .glass {
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  }
+  /* Sidebar é sempre escura (light e dark) — design intencional */
+  .glass-sidebar {
+    background: rgba(5, 9, 22, 0.97);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border-right: 1px solid rgba(255,255,255,0.05);
+  }
+  /* Header light mode: branco */
+  .glass-header {
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  /* ── Gradient text ── */
+  .text-grad-green {
+    background: linear-gradient(135deg, #00dc82, #00bffd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-grad-red {
+    background: linear-gradient(135deg, #ff4466, #ff8c6a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-grad-purple {
+    background: linear-gradient(135deg, #9b71fb, #ec4899);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-grad-cyan {
+    background: linear-gradient(135deg, #00bffd, #9b71fb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-grad-animated {
+    background: linear-gradient(135deg, #00dc82, #00bffd, #9b71fb, #00dc82);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 5s ease infinite;
+  }
+
+  /* ── Glow shadows ── */
+  .glow-green  { box-shadow: 0 0 28px rgba(0,220,130,0.22), 0 0 60px rgba(0,220,130,0.08); }
+  .glow-cyan   { box-shadow: 0 0 28px rgba(0,191,253,0.22), 0 0 60px rgba(0,191,253,0.08); }
+  .glow-purple { box-shadow: 0 0 28px rgba(155,113,251,0.22), 0 0 60px rgba(155,113,251,0.08); }
+  .glow-red    { box-shadow: 0 0 28px rgba(255,68,102,0.22), 0 0 60px rgba(255,68,102,0.08); }
+  .glow-amber  { box-shadow: 0 0 28px rgba(255,176,0,0.22), 0 0 60px rgba(255,176,0,0.08); }
+
+  /* ── Neon bar glow ── */
+  .bar-glow-green  { box-shadow: 0 0 10px rgba(0,220,130,0.7), 0 0 20px rgba(0,220,130,0.35); }
+  .bar-glow-red    { box-shadow: 0 0 10px rgba(255,68,102,0.7), 0 0 20px rgba(255,68,102,0.35); }
+  .bar-glow-amber  { box-shadow: 0 0 10px rgba(255,176,0,0.7), 0 0 20px rgba(255,176,0,0.35); }
+  .bar-glow-cyan   { box-shadow: 0 0 10px rgba(0,191,253,0.7), 0 0 20px rgba(0,191,253,0.35); }
+  .bar-glow-purple { box-shadow: 0 0 10px rgba(155,113,251,0.7), 0 0 20px rgba(155,113,251,0.35); }
+
+  /* ── Shimmer card ── */
+  .card-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.035) 50%, transparent 100%);
+    transform: translateX(-150%) skewX(-12deg);
+    transition: none;
+    pointer-events: none;
+  }
+  .card-shimmer:hover::after {
+    transform: translateX(260%) skewX(-12deg);
+    transition: transform 0.9s ease;
+  }
+
+  /* ── Animations ── */
+  .animate-aurora-1     { animation: aurora-1 18s ease-in-out infinite; }
+  .animate-aurora-2     { animation: aurora-2 23s ease-in-out infinite; }
+  .animate-aurora-3     { animation: aurora-3 16s ease-in-out infinite; }
+  .animate-float        { animation: float-y 5s ease-in-out infinite; }
+  .animate-glow-breathe { animation: glow-breathe 3s ease-in-out infinite; }
+  .animate-spin-slow    { animation: spin-slow 22s linear infinite; }
+  .animate-fade-up      { animation: fade-up 0.5s ease-out both; }
+  .animate-scale-in     { animation: scale-in 0.3s ease-out both; }
+  .animate-gradient     { animation: gradient-shift 4s ease infinite; }
+  .animate-count-in     { animation: count-blur-in 0.7s ease-out both; }
+  .animate-bar-fill     { animation: bar-fill 1.2s cubic-bezier(.4,0,.2,1) both; }
+  .animate-pulse-ring   { animation: pulse-ring 2s cubic-bezier(.4,0,.6,1) infinite; }
+
+  /* ── Stagger delays ── */
+  .delay-75   { animation-delay:  75ms; }
+  .delay-100  { animation-delay: 100ms; }
+  .delay-150  { animation-delay: 150ms; }
+  .delay-200  { animation-delay: 200ms; }
+  .delay-300  { animation-delay: 300ms; }
+  .delay-400  { animation-delay: 400ms; }
+  .delay-500  { animation-delay: 500ms; }
+  .delay-600  { animation-delay: 600ms; }
+  .delay-700  { animation-delay: 700ms; }
+  .delay-1000 { animation-delay: 1000ms; }
+
+  /* ── Scrollbar ── */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-color: rgba(255,255,255,0.08) transparent;
   }
-  .scrollbar-thin::-webkit-scrollbar { width: 4px; }
+  .scrollbar-thin::-webkit-scrollbar       { width: 4px; }
   .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: #cbd5e1;
-    border-radius: 2px;
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+
+  /* ── Misc ── */
+  .border-glow-green  { border-color: rgba(0, 220, 130, 0.3); }
+  .border-glow-red    { border-color: rgba(255, 68, 102, 0.3); }
+  .border-glow-purple { border-color: rgba(155,113,251, 0.3); }
+  .border-glow-cyan   { border-color: rgba(0, 191, 253, 0.3); }
+
+  .nav-active-glow {
+    box-shadow: inset 4px 0 12px -4px rgba(0,220,130,0.4), inset 0 0 24px rgba(0,220,130,0.04);
   }
 }
+
+/* ─── Dark mode overrides para glass utilities ──────────────────────────────
+   Aplicados fora de @layer → ganham de qualquer utility do Tailwind
+────────────────────────────────────────────────────────────────────────── */
+
+/* .glass em dark: background semi-transparente escuro */
+.dark .glass {
+  background: rgba(8, 14, 28, 0.82) !important;
+  border-color: rgba(255, 255, 255, 0.055) !important;
+}
+
+/* .glass-header em dark */
+.dark .glass-header {
+  background: rgba(5, 9, 20, 0.82) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* ─── Global dark-mode card overrides ───────────────────────────────────────
+   Unlayered CSS wins over all @layer rules — upgrades every component
+   that still uses the old dark:bg-slate-800 pattern to the glass aesthetic.
+────────────────────────────────────────────────────────────────────────── */
+
+/* Main card containers */
+.dark .dark\:bg-slate-800 {
+  background: rgba(8, 14, 28, 0.80) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+}
+
+/* Header and semi-opaque panels */
+.dark .dark\:bg-slate-800\/80 {
+  background: rgba(5, 9, 20, 0.80) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+}
+
+/* Deep background (loading, root) */
+.dark .dark\:bg-slate-950,
+.dark .dark\:bg-slate-900 {
+  background: #030b14 !important;
+}
+
+/* Card borders */
+.dark .dark\:border-slate-700\/60 {
+  border-color: rgba(255, 255, 255, 0.055) !important;
+}
+.dark .dark\:border-slate-700 {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+.dark .dark\:border-slate-600 {
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+/* Sub-card / inner panels */
+.dark .dark\:bg-slate-700\/50 {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+.dark .dark\:bg-slate-700\/40 {
+  background: rgba(255, 255, 255, 0.025) !important;
+}
+.dark .dark\:bg-slate-700 {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Text refinements */
+.dark .dark\:text-slate-100 { color: rgba(255, 255, 255, 0.88) !important; }
+.dark .dark\:text-slate-200 { color: rgba(255, 255, 255, 0.75) !important; }
+.dark .dark\:text-slate-300 { color: rgba(255, 255, 255, 0.60) !important; }
+.dark .dark\:text-slate-400 { color: rgba(120, 145, 180, 0.85) !important; }
+.dark .dark\:text-slate-500 { color: rgba(85, 110, 150, 0.85) !important; }
+
+/* Hover states */
+.dark .dark\:hover\:bg-slate-600:hover { background: rgba(255,255,255,0.09) !important; }
+.dark .dark\:hover\:bg-slate-700:hover { background: rgba(255,255,255,0.07) !important; }
+.dark .dark\:hover\:text-slate-200:hover { color: rgba(255,255,255,0.80) !important; }
+.dark .dark\:hover\:text-slate-300:hover { color: rgba(255,255,255,0.65) !important; }
+

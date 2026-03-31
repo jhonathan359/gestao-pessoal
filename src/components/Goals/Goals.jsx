@@ -2,14 +2,13 @@ import { useState } from 'react';
 import { Target, Plus, Trash2, Pencil, Check, X, Calendar } from 'lucide-react';
 import { useFinancial } from '../../context/FinancialContext';
 import { DatePicker } from '../shared/DatePicker';
-import { Label } from '../shared/Input';
+import { Label, inputCls } from '../shared/Input';
 import { Button, IconButton } from '../shared/Button';
 
 const GOAL_COLORS = ['#10b981','#3b82f6','#f59e0b','#ef4444','#8b5cf6','#ec4899','#06b6d4','#f97316'];
 
 const fmt = (v) => `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
 
-const inputCls = 'w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2.5 text-sm bg-white dark:bg-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/60 focus:border-emerald-400 transition-all';
 
 function GoalForm({ initial = {}, onSave, onCancel }) {
   const [name,     setName]     = useState(initial.name ?? '');
@@ -35,8 +34,8 @@ function GoalForm({ initial = {}, onSave, onCancel }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700/60">
-      <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-100 uppercase tracking-wide mb-5">
+    <div className="glass card-shimmer rounded-2xl p-6 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5 animate-scale-in">
+      <h3 className="text-sm font-bold text-slate-700 dark:text-white/80 uppercase tracking-wider mb-5">
         {initial.id ? 'Editar Meta' : 'Nova Meta'}
       </h3>
 
@@ -123,7 +122,7 @@ function GoalCard({ goal, onEdit, onDelete, onUpdateSaved }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-slate-700/60">
+    <div className="glass card-shimmer rounded-2xl p-5 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5 animate-fade-up">
       {/* Header */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
@@ -162,9 +161,9 @@ function GoalCard({ goal, onEdit, onDelete, onUpdateSaved }) {
             : <span className="text-slate-500 dark:text-slate-400">faltam {fmt(remaining)}</span>
           }
         </div>
-        <div className="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
-          <div className="h-full rounded-full transition-all duration-700"
-            style={{ width: `${pct}%`, backgroundColor: goal.color }} />
+        <div className="w-full bg-slate-100 dark:bg-white/5 rounded-full h-2 overflow-hidden">
+          <div className="h-full rounded-full transition-all duration-700 animate-bar-fill"
+            style={{ width: `${pct}%`, backgroundColor: goal.color, boxShadow: `0 0 8px ${goal.color}80` }} />
         </div>
       </div>
 
@@ -224,7 +223,7 @@ export const Goals = () => {
   const doneCount   = goals.filter(g => g.savedAmount >= g.targetAmount).length;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 max-w-7xl mx-auto">
       {/* Cards de resumo */}
       {goals.length > 0 && (
         <div className="grid grid-cols-3 gap-4">
@@ -233,10 +232,10 @@ export const Goals = () => {
             { label: 'Total Guardado',  value: fmt(totalSaved),  sub: totalTarget > 0 ? `${((totalSaved / totalTarget) * 100).toFixed(1)}% do total` : '—' },
             { label: 'Concluídas',      value: doneCount,        sub: `de ${goals.length} meta${goals.length !== 1 ? 's' : ''}` },
           ].map(k => (
-            <div key={k.label} className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-slate-700/60">
-              <p className="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wide mb-2">{k.label}</p>
-              <p className="text-xl font-bold text-slate-700 dark:text-slate-100">{k.value}</p>
-              <p className="text-xs text-slate-400 mt-1">{k.sub}</p>
+            <div key={k.label} className="glass card-shimmer rounded-2xl p-5 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#3a5070] mb-2">{k.label}</p>
+              <p className="text-xl font-black text-slate-700 dark:text-white/85">{k.value}</p>
+              <p className="text-xs text-slate-400 dark:text-[#2a3a50] mt-1">{k.sub}</p>
             </div>
           ))}
         </div>
@@ -272,7 +271,7 @@ export const Goals = () => {
           )}
         </>
       ) : !showForm && (
-        <div className="bg-white dark:bg-slate-800 rounded-2xl p-12 shadow-sm border border-slate-100 dark:border-slate-700/60 text-center">
+        <div className="glass rounded-2xl p-12 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5 text-center">
           <Target size={40} strokeWidth={1.5} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
           <p className="text-slate-500 dark:text-slate-400 font-medium text-sm">Nenhuma meta criada</p>
           <p className="text-slate-400 dark:text-slate-500 text-xs mt-1 mb-5">

@@ -3,7 +3,7 @@ import { ArrowDownCircle, ArrowUpCircle, AlertTriangle, Check, Ban, Zap, CreditC
 import { useFinancial } from '../../context/FinancialContext';
 import { validateTransaction, isAnomalousExpense } from '../../utils/rules';
 import { Button } from '../shared/Button';
-import { Label } from '../shared/Input';
+import { Label, inputCls } from '../shared/Input';
 import { DatePicker } from '../shared/DatePicker';
 import { CustomSelect } from '../shared/CustomSelect';
 import { NumberInput } from '../shared/NumberInput';
@@ -90,14 +90,14 @@ export const TransactionForm = () => {
   }));
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700/60">
-      <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-100 uppercase tracking-wide mb-5">Novo Lançamento</h3>
+    <form onSubmit={handleSubmit} className="glass card-shimmer rounded-2xl p-6 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5">
+      <h3 className="text-sm font-bold text-slate-700 dark:text-white/80 uppercase tracking-wider mb-5">Novo Lançamento</h3>
 
       {/* Toggle com deslize */}
-      <div className="relative flex p-1 bg-slate-100 dark:bg-slate-700/60 rounded-xl mb-5 select-none">
+      <div className="relative flex p-1 bg-slate-100 dark:bg-white/4 rounded-xl mb-5 select-none border border-slate-200 dark:border-white/6">
         {/* Pill deslizante */}
         <div
-          className={`absolute top-1 left-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-white dark:bg-slate-800 shadow-sm transition-transform duration-300 ease-out ${isExpense ? 'translate-x-0' : 'translate-x-full'}`}
+          className={`absolute top-1 left-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-white dark:bg-white/8 shadow-sm transition-transform duration-300 ease-out ${isExpense ? 'translate-x-0' : 'translate-x-full'}`}
         />
         {[
           { v: 'expense', l: 'Despesa', Icon: ArrowDownCircle, color: 'text-red-500' },
@@ -183,7 +183,7 @@ export const TransactionForm = () => {
             value={description}
             onChange={e => setDesc(e.target.value)}
             placeholder="Opcional"
-            className="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2.5 text-sm bg-white dark:bg-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/60 focus:border-emerald-400 transition-all"
+            className={inputCls}
           />
         </div>
 

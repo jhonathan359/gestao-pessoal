@@ -15,6 +15,13 @@ dist-ssr
 # Claude Code local settings
 .claude/
 
+# Variáveis de ambiente (contém senha do banco)
+server/.env
+
+# Binários compilados do servidor
+server/gestao-server.exe
+server/server.exe
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

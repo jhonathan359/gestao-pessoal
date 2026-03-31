@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   LayoutDashboard, CreditCard, RefreshCw, Settings,
   Sun, Moon, Wallet, Bell, BarChart2, Target, TrendingDown, Clock, LayoutGrid,
@@ -17,29 +17,30 @@ import { Kanban } from './components/Kanban/Kanban';
 import { TimeProvider } from './context/TimeContext';
 import { UIProvider, useUI } from './context/UIContext';
 import { getAlerts } from './utils/rules';
+import { runNotifications } from './utils/notifications';
 
 const NAV = [
-  { id: 'dashboard',    label: 'Dashboard',     Icon: LayoutDashboard },
-  { id: 'transactions', label: 'Lançamentos',   Icon: CreditCard      },
-  { id: 'recurring',    label: 'Recorrentes',   Icon: RefreshCw       },
-  { id: 'reports',      label: 'Relatórios',    Icon: BarChart2       },
-  { id: 'goals',        label: 'Metas',         Icon: Target          },
-  { id: 'debts',        label: 'Dívidas',       Icon: TrendingDown    },
-  { id: 'time',         label: 'Tempo',         Icon: Clock           },
-  { id: 'kanban',       label: 'Tarefas',       Icon: LayoutGrid      },
-  { id: 'config',       label: 'Configurações', Icon: Settings        },
+  { id: 'dashboard', label: 'Dashboard', Icon: LayoutDashboard },
+  { id: 'transactions', label: 'Lançamentos', Icon: CreditCard },
+  { id: 'recurring', label: 'Recorrentes', Icon: RefreshCw },
+  { id: 'reports', label: 'Relatórios', Icon: BarChart2 },
+  { id: 'goals', label: 'Metas', Icon: Target },
+  { id: 'debts', label: 'Dívidas', Icon: TrendingDown },
+  { id: 'time', label: 'Tempo', Icon: Clock },
+  { id: 'kanban', label: 'Tarefas', Icon: LayoutGrid },
+  { id: 'config', label: 'Configurações', Icon: Settings },
 ];
 
 const PAGE_DESC = {
-  dashboard:    'Visão geral da sua saúde financeira',
+  dashboard: 'Visão geral da sua saúde financeira',
   transactions: 'Registre e acompanhe seus lançamentos',
-  recurring:    'Gerencie pagamentos e receitas automáticas',
-  reports:      'Análise de receitas, despesas e exportação',
-  goals:        'Defina objetivos e acompanhe seu progresso',
-  debts:        'Acompanhe e planeje a quitação das suas dívidas',
-  time:         'Cronômetro, registros e análise de como você gasta seu tempo',
-  kanban:       'Gerencie suas tarefas diárias — profissional e pessoal',
-  config:       'Personalize limites, categorias e formas de pagamento',
+  recurring: 'Gerencie pagamentos e receitas automáticas',
+  reports: 'Análise de receitas, despesas e exportação',
+  goals: 'Defina objetivos e acompanhe seu progresso',
+  debts: 'Acompanhe e planeje a quitação das suas dívidas',
+  time: 'Cronômetro, registros e análise de como você gasta seu tempo',
+  kanban: 'Gerencie suas tarefas diárias — profissional e pessoal',
+  config: 'Personalize limites, categorias e formas de pagamento',
 };
 
 function ThemeToggle() {
@@ -64,7 +65,7 @@ function ThemeToggle() {
       ">
         {theme === 'dark'
           ? <Moon size={13} strokeWidth={2.5} className="text-slate-400" />
-          : <Sun  size={13} strokeWidth={2.5} className="text-amber-500" />
+          : <Sun size={13} strokeWidth={2.5} className="text-amber-500" />
         }
       </span>
     </button>
@@ -82,7 +83,7 @@ function Sidebar({ active, onChange, alertCount }) {
             <Wallet size={18} strokeWidth={2.2} className="text-white" />
           </div>
           <div>
-            <p className="text-white font-bold text-sm leading-tight">Gestor</p>
+            <p className="text-white font-bold text-sm leading-tight">Jhonathan Bonfim</p>
             <p className="text-slate-500 text-[11px]">Gestão Pessoal</p>
           </div>
         </div>
@@ -128,7 +129,7 @@ function Sidebar({ active, onChange, alertCount }) {
       </nav>
 
       <div className="px-4 py-4 border-t border-slate-800">
-        <p className="text-slate-600 text-[11px] text-center">Dados salvos localmente</p>
+        <p className="text-slate-600 text-[11px] text-center">Firebird · localhost</p>
       </div>
     </aside>
   );
@@ -136,7 +137,24 @@ function Sidebar({ active, onChange, alertCount }) {
 
 function AppContent() {
   const [active, setActive] = useState('dashboard');
-  const { loading, config, currentCycleTransactions } = useFinancial();
+  const { loading, config, currentCycleTransactions, debts, goals } = useFinancial();
+
+  useEffect(() => {
+    if (!loading && config) {
+      runNotifications({ config, currentCycleTransactions, debts, goals });
+    }
+  }, [loading]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (loading || !config) return;
+    const handler = () => {
+      if (document.visibilityState === 'visible') {
+        runNotifications({ config, currentCycleTransactions, debts, goals });
+      }
+    };
+    document.addEventListener('visibilitychange', handler);
+    return () => document.removeEventListener('visibilitychange', handler);
+  }, [loading, config, currentCycleTransactions, debts, goals]);
 
   if (loading) {
     return (
@@ -190,15 +208,15 @@ function AppContent() {
         </header>
 
         <main className="flex-1 p-7">
-          {active === 'dashboard'    && <Dashboard />}
+          {active === 'dashboard' && <Dashboard />}
           {active === 'transactions' && <Transactions />}
-          {active === 'recurring'    && <Recurring />}
-          {active === 'reports'      && <Reports />}
-          {active === 'goals'        && <Goals />}
-          {active === 'debts'        && <Debts />}
-          {active === 'time'         && <TimeTracker />}
-          {active === 'kanban'       && <Kanban />}
-          {active === 'config'       && <ConfigPanel />}
+          {active === 'recurring' && <Recurring />}
+          {active === 'reports' && <Reports />}
+          {active === 'goals' && <Goals />}
+          {active === 'debts' && <Debts />}
+          {active === 'time' && <TimeTracker />}
+          {active === 'kanban' && <Kanban />}
+          {active === 'config' && <ConfigPanel />}
         </main>
       </div>
     </div>

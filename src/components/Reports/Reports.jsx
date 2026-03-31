@@ -49,7 +49,7 @@ export const Reports = () => {
   })).filter(c => c.value > 0).sort((a, b) => b.value - a.value);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 max-w-7xl mx-auto">
       {/* Controles */}
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex gap-2">

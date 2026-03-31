@@ -25,7 +25,7 @@ const PAY_ICONS = {
 
 const fmt = (v) => `R$ ${Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
 
-const inputCls = 'w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2.5 text-sm bg-white dark:bg-slate-700/60 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400/60 focus:border-emerald-400 transition-all';
+const inputCls = 'w-full rounded-xl px-3 py-2.5 text-sm transition-all duration-200 text-slate-800 dark:text-white/90 bg-slate-50 dark:bg-white/4 border border-slate-200 dark:border-white/8 placeholder:text-slate-400 dark:placeholder:text-[#2a3a50] focus:outline-none focus:border-[#00dc82]/60 dark:focus:border-[#00dc82]/50 focus:ring-2 focus:ring-[#00dc82]/20 dark:focus:ring-[#00dc82]/15 focus:bg-white dark:focus:bg-white/6 hover:border-slate-300 dark:hover:border-white/14';
 
 // ─── Modal de edição ──────────────────────────────────────────────────────────
 function EditTransactionForm({ tx, config, onSave, onClose }) {

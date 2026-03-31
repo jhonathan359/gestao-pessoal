@@ -1,6 +1,7 @@
-import { useState, useRef } from 'react';
-import { Plus, Trash2, Sparkles, Wallet, Tag, CreditCard, TrendingUp, Download, Upload, Check, AlertTriangle, Eye, EyeOff, LayoutDashboard, RefreshCw, BarChart2, Target, TrendingDown, Clock } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Plus, Trash2, Sparkles, Wallet, Tag, CreditCard, TrendingUp, Download, Upload, Check, AlertTriangle, Eye, EyeOff, LayoutDashboard, RefreshCw, BarChart2, Target, TrendingDown, Clock, Bell, LayoutGrid } from 'lucide-react';
 import { useUI, ALL_MENU_IDS } from '../../context/UIContext';
+import { isNotifSupported, getNotifPermission, requestNotifPermission, getNotifEnabled, setNotifEnabled } from '../../utils/notifications';
 import { useFinancial } from '../../context/FinancialContext';
 import { Button, IconButton } from '../shared/Button';
 import { Label } from '../shared/Input';
@@ -19,12 +20,12 @@ const SUGGESTION_5030 = [
 ];
 
 const Section = ({ title, Icon, children }) => (
-  <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700/60">
+  <div className="glass card-shimmer rounded-2xl p-6 bg-white dark:bg-transparent shadow-sm dark:shadow-none border border-slate-100 dark:border-white/5">
     <div className="flex items-center gap-2.5 mb-5">
-      <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
-        <Icon size={14} strokeWidth={2} className="text-slate-500 dark:text-slate-300" />
+      <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[#00dc82]/10 border border-[#00dc82]/15 dark:bg-[#00dc82]/8 dark:border-[#00dc82]/12">
+        <Icon size={14} strokeWidth={2} className="text-[#00dc82]" />
       </div>
-      <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-100 uppercase tracking-wide">{title}</h3>
+      <h3 className="text-sm font-bold text-slate-700 dark:text-white/80 uppercase tracking-wider">{title}</h3>
     </div>
     {children}
   </div>
@@ -38,6 +39,7 @@ const MENU_META = {
   goals:        { label: 'Metas',          Icon: Target          },
   debts:        { label: 'Dívidas',        Icon: TrendingDown    },
   time:         { label: 'Tempo',          Icon: Clock           },
+  kanban:       { label: 'Kanban',         Icon: LayoutGrid      },
 };
 
 export const ConfigPanel = () => {
@@ -52,7 +54,21 @@ export const ConfigPanel = () => {
   const [newIncCatName,  setNewIncCatName] = useState('');
   const [newIncCatImage, setNewIncCatImage] = useState(null);
   const [importStatus,   setImportStatus]   = useState(null); // null | 'success' | 'error'
+  const [notifPerm, setNotifPerm] = useState(() => isNotifSupported() ? getNotifPermission() : 'denied');
+  const [notifOn,   setNotifOn]   = useState(getNotifEnabled);
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    if (isNotifSupported()) setNotifPerm(getNotifPermission());
+  }, []);
+
+  const handleRequestPermission = async () => {
+    const perm = await requestNotifPermission();
+    setNotifPerm(perm);
+    if (perm === 'granted') { setNotifEnabled(true); setNotifOn(true); }
+  };
+
+  const handleToggleNotif = (v) => { setNotifEnabled(v); setNotifOn(v); };
 
   if (!config) return null;
 
@@ -143,7 +159,12 @@ export const ConfigPanel = () => {
   }));
 
   return (
-    <div className="space-y-5 max-w-2xl">
+    <div className="max-w-6xl mx-auto">
+    <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start">
+
+      {/* ── Coluna esquerda ── */}
+      <div className="space-y-5">
+
       {/* Renda e Limites */}
       <Section title="Renda e Limites" Icon={Wallet}>
         <div className="space-y-4">
@@ -321,6 +342,11 @@ export const ConfigPanel = () => {
         </div>
       </Section>
 
+      </div>
+
+      {/* ── Coluna direita ── */}
+      <div className="space-y-5">
+
       {/* Backup & Restaurar */}
       <Section title="Backup & Restaurar" Icon={Download}>
         <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
@@ -422,6 +448,46 @@ export const ConfigPanel = () => {
         )}
       </Section>
 
+      {/* Notificações */}
+      <Section title="Notificações" Icon={Bell}>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
+          Receba alertas do navegador sobre orçamento, dívidas a vencer, metas e tarefas atrasadas. Cada alerta é enviado no máximo uma vez por dia.
+        </p>
+
+        {!isNotifSupported() ? (
+          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-700/50 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600">
+            <Bell size={13} strokeWidth={2} />
+            Seu navegador não suporta notificações.
+          </div>
+        ) : notifPerm === 'denied' ? (
+          <div className="flex items-center gap-2 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-4 py-3 rounded-xl border border-amber-200 dark:border-amber-800">
+            <AlertTriangle size={13} strokeWidth={2} />
+            Permissão bloqueada no navegador. Habilite nas configurações do site.
+          </div>
+        ) : notifPerm === 'default' ? (
+          <Button icon={Bell} onClick={handleRequestPermission} variant="outline" className="w-full justify-center py-2.5">
+            Permitir Notificações
+          </Button>
+        ) : (
+          <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-700/40 rounded-xl px-4 py-3 border border-slate-200 dark:border-slate-600/60">
+            <div className="flex items-center gap-3">
+              <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${notifOn ? 'bg-emerald-100 dark:bg-emerald-900/40' : 'bg-slate-200 dark:bg-slate-700'}`}>
+                <Bell size={14} strokeWidth={2} className={notifOn ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'} />
+              </div>
+              <span className={`text-sm font-medium transition-colors ${notifOn ? 'text-slate-700 dark:text-slate-200' : 'text-slate-400 dark:text-slate-500'}`}>
+                Alertas do navegador
+              </span>
+            </div>
+            <button
+              onClick={() => handleToggleNotif(!notifOn)}
+              className={`relative w-11 h-6 rounded-full transition-all duration-200 ease-out focus:outline-none focus:ring-2 focus:ring-emerald-400/60 cursor-pointer flex-shrink-0 ${notifOn ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600'}`}
+            >
+              <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-all duration-200 ease-out ${notifOn ? 'left-5' : 'left-0.5'}`} />
+            </button>
+          </div>
+        )}
+      </Section>
+
       {/* Formas de Pagamento */}
       <Section title="Formas de Pagamento" Icon={CreditCard}>
         <div className="space-y-2 mb-5">
@@ -460,6 +526,10 @@ export const ConfigPanel = () => {
           </div>
         </div>
       </Section>
+
+      </div>
+
+    </div>
     </div>
   );
 };

@@ -80,7 +80,7 @@ const BlockForm = ({ initial, date, categories, onSave, onCancel }) => {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[600] p-4" onClick={e => e.target === e.currentTarget && onCancel()}>
-      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-sm border border-slate-200 dark:border-slate-700">
+      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl w-full max-w-sm border border-slate-200 dark:border-slate-700 animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-700">
           <div>
@@ -175,7 +175,7 @@ const TimeBlock = ({ block, cat, onClick, onDelete }) => {
 
   return (
     <div
-      className="absolute left-0.5 right-0.5 rounded-md cursor-pointer group select-none overflow-hidden transition-all hover:brightness-95 hover:shadow-md z-10"
+      className="absolute left-0.5 right-0.5 rounded-md cursor-pointer group select-none overflow-hidden transition-all hover:brightness-95 hover:shadow-md z-10 animate-in fade-in zoom-in-95 duration-150"
       style={{
         top:             top + 1,
         height:          height - 2,
@@ -284,8 +284,8 @@ const CategorySummary = ({ blocks, categories }) => {
             <span className="text-xs text-slate-500 dark:text-slate-400">{fmtMins(total)}</span>
           </div>
           <div className="flex gap-0.5 h-2 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-700">
-            <div className="rounded-full" style={{ width: `${(reg / maxMins) * 100}%`, background: cat.color, opacity: 0.9 }} />
-            <div className="rounded-full" style={{ width: `${(plan / maxMins) * 100}%`, background: cat.color, opacity: 0.4 }} />
+            <div className="rounded-full transition-all duration-700" style={{ width: `${(reg / maxMins) * 100}%`, background: cat.color, opacity: 0.9 }} />
+            <div className="rounded-full transition-all duration-700" style={{ width: `${(plan / maxMins) * 100}%`, background: cat.color, opacity: 0.4 }} />
           </div>
           <div className="flex gap-3 mt-0.5">
             {reg  > 0 && <span className="text-[9px] text-blue-500">Reg: {fmtMins(reg)}</span>}
@@ -440,14 +440,14 @@ export const WeekPlanner = () => {
           {/* Week nav */}
           <div className="flex items-center gap-1">
             <button onClick={() => setWeekStart(addDays(weekStart, -7))}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all cursor-pointer">
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all cursor-pointer active:scale-90">
               <ChevronLeft size={16} strokeWidth={2.5} />
             </button>
             <div className="text-center px-2">
               <p className="text-sm font-bold text-slate-700 dark:text-slate-100">{fmtWeek(weekDates)}</p>
             </div>
             <button onClick={() => setWeekStart(addDays(weekStart, 7))}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all cursor-pointer">
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all cursor-pointer active:scale-90">
               <ChevronRight size={16} strokeWidth={2.5} />
             </button>
           </div>
@@ -489,7 +489,7 @@ export const WeekPlanner = () => {
 
       {view === 'calendar' ? (
         /* ── Grade calendário ── */
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/60 overflow-hidden">
+        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/60 overflow-hidden animate-in fade-in duration-200">
           {/* Cabeçalho fixo dos dias */}
           <div className="flex border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 sticky top-0 z-30">
             {/* Espaço coluna de hora */}
@@ -524,7 +524,7 @@ export const WeekPlanner = () => {
 
               {/* Colunas dos dias */}
               {weekDates.map((date, i) => (
-                <div key={date} className={`flex-1 min-w-0 border-l border-slate-100 dark:border-slate-700/60 relative ${date === today ? 'bg-emerald-50/20 dark:bg-emerald-900/5' : ''}`}>
+                <div key={date} className={`flex-1 min-w-0 border-l border-slate-100 dark:border-slate-700/60 relative animate-in fade-in duration-150 ${date === today ? 'bg-emerald-50/20 dark:bg-emerald-900/5' : ''}`}>
                   <DayColumn
                     date={date}
                     blocks={thisWeekBlocks.filter(b => b.date === date)}
@@ -542,7 +542,7 @@ export const WeekPlanner = () => {
         </div>
       ) : (
         /* ── Vista resumo ── */
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4 animate-in fade-in duration-200">
           <div className="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-100 dark:border-slate-700/60">
             <div className="flex items-center gap-2 mb-4">
               <BarChart2 size={14} strokeWidth={2} className="text-slate-400" />

@@ -13,7 +13,7 @@ export const Recurring = () => {
   const balance  = totalInc - totalExp;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 max-w-7xl mx-auto">
       {recurring.length > 0 && (
         <div className="grid grid-cols-3 gap-4">
           {[

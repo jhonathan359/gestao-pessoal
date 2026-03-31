@@ -351,7 +351,7 @@ export const TimeTracker = () => {
   const weekTotal = sumMins(weekEntries);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 max-w-7xl mx-auto">
 
       {/* ── Tabs ── */}
       <div className="flex gap-1 p-1 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700/60 w-fit">
